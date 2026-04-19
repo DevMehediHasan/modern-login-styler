@@ -3,7 +3,7 @@
  * Plugin Name:       Modern Login Styler
  * Plugin URI:        https://wordpress.org/plugins/modern-login-styler/
  * Description:       Fully customize your WordPress login page — logos, gradients, backgrounds, colors, pre-built templates, live preview, and more. No coding required.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Mehedi Hasan
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'CLPS_VERSION',     '1.0.0' );
+define( 'CLPS_VERSION',     '1.1.0' );
 define( 'CLPS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CLPS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'CLPS_OPTION_KEY', 'clps_settings' );

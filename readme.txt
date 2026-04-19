@@ -4,7 +4,7 @@ Tags:              login, login page, custom login, login customizer, login bran
 Requires at least: 5.8
 Tested up to:      6.9
 Requires PHP:      7.4
-Stable tag:        1.0.0
+Stable tag:        1.1.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -123,6 +123,14 @@ Templates now populate starter values into your settings. You can override any f
 
 == Changelog ==
 
+= 1.1.0 =
+* Refactored admin settings into separate classes and view templates for better maintainability
+* Extracted sanitization logic into `CLPS_Settings_Sanitizer`
+* Extracted admin asset enqueueing into `CLPS_Admin_Assets`
+* Extracted login CSS generation into `CLPS_Login_CSS_Builder`
+* Moved all HTML rendering to dedicated view files under `admin/views/`
+* No changes to plugin functionality or user-facing features
+
 = 1.0.0 =
 * Initial release
 * Custom logo upload via Media Library
@@ -139,6 +147,9 @@ Templates now populate starter values into your settings. You can override any f
 * Full sanitization and escaping
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Internal code refactoring only — no database changes, no settings migration required.
 
 = 1.0.0 =
 Initial release — no upgrade steps required.
