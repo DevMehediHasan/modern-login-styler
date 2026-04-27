@@ -44,9 +44,8 @@ class CLPS_Settings_Sanitizer {
 		'field_label_color'     => '#3c434a',
 		// Links.
 		'link_color'            => '#2271b1',
-		// Template & CSS.
+		// Template.
 		'template'              => 'none',
-		'custom_css'            => '',
 	);
 
 	public function get_defaults(): array {
@@ -105,9 +104,6 @@ class CLPS_Settings_Sanitizer {
 		$clean['bg_size']   = in_array( $raw['bg_size']   ?? '', $allowed_bg_size, true )   ? $raw['bg_size']   : 'cover';
 		$clean['bg_repeat'] = in_array( $raw['bg_repeat'] ?? '', $allowed_bg_repeat, true ) ? $raw['bg_repeat'] : 'no-repeat';
 		$clean['template']  = in_array( $raw['template']  ?? '', $allowed_templates, true ) ? $raw['template']  : 'none';
-
-		// Custom CSS — strip PHP/HTML tags.
-		$clean['custom_css'] = wp_strip_all_tags( $raw['custom_css'] ?? '' );
 
 		return $clean;
 	}

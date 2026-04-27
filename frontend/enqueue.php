@@ -52,11 +52,6 @@ final class CLPS_Frontend_Enqueue {
 		);
 
 		wp_add_inline_style( 'clps-login-base', ( new CLPS_Login_CSS_Builder( $opts ) )->build() );
-
-		$custom_css = isset( $opts['custom_css'] ) ? trim( $opts['custom_css'] ) : '';
-		if ( $custom_css ) {
-			wp_add_inline_style( 'clps-login-base', $custom_css );
-		}
 	}
 
 	// -------------------------------------------------------------------------

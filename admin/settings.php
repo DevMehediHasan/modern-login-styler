@@ -175,7 +175,4 @@ final class CLPS_Admin_Settings {
 		include CLPS_PLUGIN_DIR . 'admin/views/cards/button.php';
 	}
 
-	public function render_custom_css_field(): void {
-		include CLPS_PLUGIN_DIR . 'admin/views/cards/custom-css.php';
-	}
 }

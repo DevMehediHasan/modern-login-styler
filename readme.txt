@@ -4,7 +4,7 @@ Tags:              login, login page, custom login, login customizer, login bran
 Requires at least: 5.8
 Tested up to:      6.9
 Requires PHP:      7.4
-Stable tag:        1.1.0
+Stable tag:        1.2.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,6 @@ Whether you're building for a client, running a membership site, or just want yo
 
 * **Live Preview** — See your changes reflected in real time before you save
 * **Pre-built Templates** — Three one-click styles: **Minimal**, **Dark**, and **Gradient**
-* **Custom CSS** — Advanced textarea for your own CSS rules (appended last)
 * **Redirect System** — Custom redirects after login and after logout
 * **Reset to Defaults** — One-click button to restore all original settings
 
@@ -84,7 +83,7 @@ No. The plugin adds styles on top of the default WordPress login page. If you de
 
 = Does this work with WooCommerce login? =
 
-The plugin targets `wp-login.php` specifically. It will not automatically style WooCommerce or other custom login forms, but you can use the Custom CSS textarea to add additional rules.
+The plugin targets `wp-login.php` specifically. It will not automatically style WooCommerce or other custom login forms.
 
 = Can I use this on a multisite installation? =
 
@@ -97,10 +96,6 @@ The live preview is a simplified representation to give you a real-time approxim
 = How do I reset everything back to default? =
 
 Click the **Reset to Defaults** button at the bottom of the settings page and confirm. All settings will be restored to their original values.
-
-= Is my Custom CSS safe? =
-
-Custom CSS is sanitized to strip PHP tags and HTML. Only CSS rules should be entered here.
 
 = Which templates are available? =
 
@@ -117,11 +112,13 @@ Templates now populate starter values into your settings. You can override any f
 2. Settings page — Design section (colors, background, form)
 3. Settings page — Live Preview panel showing real-time updates
 4. Settings page — Template selector (Minimal, Dark, Gradient)
-5. Settings page — Advanced section (Custom CSS textarea)
-6. Frontend — Dark template applied to the login page
-7. Frontend — Gradient template applied to the login page
+5. Frontend — Dark template applied to the login page
+6. Frontend — Gradient template applied to the login page
 
 == Changelog ==
+
+= 1.2.0 =
+* Removed custom CSS textarea — all styling is now handled through structured controls only
 
 = 1.1.0 =
 * Refactored admin settings into separate classes and view templates for better maintainability
@@ -140,13 +137,15 @@ Templates now populate starter values into your settings. You can override any f
 * Form border radius and box shadow toggle
 * Three pre-built templates: Minimal, Dark, Gradient
 * Live preview in settings panel
-* Custom CSS textarea
 * Redirect after login and after logout
 * Reset to defaults button
 * WordPress Settings API integration
 * Full sanitization and escaping
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Custom CSS textarea removed. No database changes or settings migration required.
 
 = 1.1.0 =
 Internal code refactoring only — no database changes, no settings migration required.

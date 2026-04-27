@@ -49,18 +49,18 @@ class CLPS_Login_CSS_Builder {
 		if ( ! empty( $bg_image ) ) {
 			$bg_size   = $this->opts['bg_size']   ?? 'cover';
 			$bg_repeat = $this->opts['bg_repeat'] ?? 'no-repeat';
-			$styles   .= 'background-color:' . $this->esc_value( $bg_color ) . ' !important;';
+			$styles   .= 'background-color:' . $this->esc_color( $bg_color ) . ' !important;';
 			$styles   .= 'background-image:url(' . esc_url( $bg_image ) . ') !important;';
-			$styles   .= 'background-size:' . $this->esc_value( $bg_size ) . ' !important;';
-			$styles   .= 'background-repeat:' . $this->esc_value( $bg_repeat ) . ' !important;';
+			$styles   .= 'background-size:' . $this->esc_keyword( $bg_size ) . ' !important;';
+			$styles   .= 'background-repeat:' . $this->esc_keyword( $bg_repeat ) . ' !important;';
 			$styles   .= 'background-position:center center !important;';
 		} elseif ( $gradient_enabled ) {
 			$c1      = sanitize_hex_color( $gradient_color_1 ) ?: '#7c3aed';
 			$c2      = sanitize_hex_color( $gradient_color_2 ) ?: '#db2777';
-			$dir     = $this->esc_value( $gradient_dir );
+			$dir     = $this->esc_keyword( $gradient_dir );
 			$styles .= 'background:linear-gradient(' . $dir . ',' . $c1 . ',' . $c2 . ') !important;';
 		} else {
-			$styles .= 'background-color:' . $this->esc_value( $bg_color ) . ' !important;';
+			$styles .= 'background-color:' . $this->esc_color( $bg_color ) . ' !important;';
 		}
 
 		return $styles ? 'body.login {' . $styles . '}' : '';
@@ -81,7 +81,7 @@ body.login::before {
 	content:"";
 	position:fixed;
 	inset:0;
-	background-color:' . $this->esc_value( $color ) . ';
+	background-color:' . $this->esc_color( $color ) . ';
 	opacity:' . $this->esc_float( $opacity ) . ';
 	z-index:0;
 	pointer-events:none;
@@ -114,7 +114,7 @@ body.login::before {
 		$radius     = absint( $this->opts['form_border_radius'] ?? 4 );
 		$box_shadow = ( $this->opts['form_box_shadow'] ?? '1' ) === '1';
 
-		$styles  = 'background:' . $this->esc_value( $form_bg ) . ' !important;';
+		$styles  = 'background:' . $this->esc_color( $form_bg ) . ' !important;';
 		$styles .= 'border-radius:' . $radius . 'px !important;';
 		$styles .= 'box-shadow:' . ( $box_shadow ? '0 8px 32px rgba(0,0,0,0.12)' : 'none' ) . ' !important;';
 
@@ -130,13 +130,13 @@ body.login::before {
 .login input[type=text],
 .login input[type=password],
 .login input[type=email] {
-	background:' . $this->esc_value( $field_bg ) . ' !important;
-	border-color:' . $this->esc_value( $field_border ) . ' !important;
+	background:' . $this->esc_color( $field_bg ) . ' !important;
+	border-color:' . $this->esc_color( $field_border ) . ' !important;
 	border-radius:4px !important;
 }
 .login label,
 .login .login-remember label {
-	color:' . $this->esc_value( $label_color ) . ' !important;
+	color:' . $this->esc_color( $label_color ) . ' !important;
 }';
 	}
 
@@ -148,9 +148,9 @@ body.login::before {
 		return '
 .login .button-primary,
 .wp-core-ui .button-primary {
-	background:' . $this->esc_value( $btn_bg ) . ' !important;
-	border-color:' . $this->esc_value( $btn_bg ) . ' !important;
-	color:' . $this->esc_value( $btn_text ) . ' !important;
+	background:' . $this->esc_color( $btn_bg ) . ' !important;
+	border-color:' . $this->esc_color( $btn_bg ) . ' !important;
+	color:' . $this->esc_color( $btn_text ) . ' !important;
 	border-radius:4px !important;
 	text-shadow:none !important;
 	box-shadow:none !important;
@@ -159,9 +159,9 @@ body.login::before {
 .wp-core-ui .button-primary:hover,
 .login .button-primary:focus,
 .wp-core-ui .button-primary:focus {
-	background:' . $this->esc_value( $btn_hover ) . ' !important;
-	border-color:' . $this->esc_value( $btn_hover ) . ' !important;
-	color:' . $this->esc_value( $btn_text ) . ' !important;
+	background:' . $this->esc_color( $btn_hover ) . ' !important;
+	border-color:' . $this->esc_color( $btn_hover ) . ' !important;
+	color:' . $this->esc_color( $btn_text ) . ' !important;
 	border-radius:4px !important;
 }';
 	}
@@ -172,11 +172,11 @@ body.login::before {
 		return '
 .login #nav a,
 .login #backtoblog a {
-	color:' . $this->esc_value( $link_color ) . ' !important;
+	color:' . $this->esc_color( $link_color ) . ' !important;
 }
 .login #nav a:hover,
 .login #backtoblog a:hover {
-	color:' . $this->esc_value( $link_color ) . ' !important;
+	color:' . $this->esc_color( $link_color ) . ' !important;
 	text-decoration:underline;
 }';
 	}
@@ -185,9 +185,14 @@ body.login::before {
 	// Helpers
 	// -------------------------------------------------------------------------
 
-	/** Allow hex colors, rgb/rgba, named colors, CSS keywords, px/em/% values. */
-	private function esc_value( string $value ): string {
-		return preg_replace( '/[^a-zA-Z0-9#(),.\/%\- ]/', '', $value );
+	/** Validate and return a safe hex color; falls back to #000000. */
+	private function esc_color( string $value ): string {
+		return sanitize_hex_color( $value ) ?: '#000000';
+	}
+
+	/** Allow only characters valid in CSS keyword values and degree/multi-word values. */
+	private function esc_keyword( string $value ): string {
+		return preg_replace( '/[^a-zA-Z0-9\- ]/', '', $value );
 	}
 
 	private function esc_float( float $val ): string {

@@ -45,10 +45,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 20c-4.4 0-8-3.6-8-8 0-.7.1-1.4.2-2"/></svg>
 			<?php esc_html_e( 'Design', 'modern-login-styler' ); ?>
 		</button>
-		<button type="button" class="clps-tab-btn" data-tab="advanced" role="tab" aria-selected="false">
-			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-			<?php esc_html_e( 'Advanced', 'modern-login-styler' ); ?>
-		</button>
+
 	</div>
 
 	<!-- ── Main Two-Column Layout ────────────────────── -->
@@ -112,18 +109,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 					?>
 				</div>
 
-				<!-- ════════════════════════════════════════ TAB: ADVANCED ═══ -->
-				<div class="clps-tab-panel" id="clps-tab-advanced" role="tabpanel">
-					<?php
-					$settings->render_card(
-						'custom-css',
-						__( 'Custom CSS', 'modern-login-styler' ),
-						__( 'Advanced overrides — injected last, after all plugin styles.', 'modern-login-styler' ),
-						'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
-						array( $settings, 'render_custom_css_field' )
-					);
-					?>
-				</div>
 
 			</div><!-- .clps-content-col -->
 
